@@ -6,9 +6,9 @@ import type { SiteContent } from './types'
  */
 export const en: SiteContent = {
   meta: {
-    title: 'Dr. M Klinikken — Aesthetic treatments in Oslo',
+    title: 'Skin Collective — Aesthetic medicine in Oslo',
     description:
-      'Fillers, medical wrinkle treatments and skin treatments in Oslo. See prices and book online.',
+      'Injection, laser, skin and PRP treatments in Oslo. See prices and book a consultation online.',
   },
 
   nav: {
@@ -26,19 +26,40 @@ export const en: SiteContent = {
   common: {
     book: 'Book',
     bookTreatment: (name) => `Book ${name}`,
-    from: 'From',
-    minutes: (minutes) => `${minutes} min`,
-    treatmentCount: (count) => `${count} ${count === 1 ? 'treatment' : 'treatments'}`,
+    from: 'from',
+    duration: 'Duration',
+    price: 'Price',
+    minutes: (minutes) =>
+      typeof minutes === 'number' ? `${minutes} min` : `${minutes[0]}–${minutes[1]} min`,
+    readMore: 'Read more',
+    readLess: 'Show less',
     opensInNewTab: 'opens in a new tab',
   },
 
   home: {
-    title: 'Natural results, with care',
-    intro:
-      'An aesthetic clinic in Oslo offering fillers, medical wrinkle treatments and skin treatments. Every treatment starts with an honest assessment of what suits you.',
-    seeTreatments: 'See treatments and prices',
-    treatmentsHeading: 'Treatments',
-    treatmentsIntro: 'Choose a category to see treatments, prices and booking.',
+    heroAlt: '',
+    title: 'Aesthetic medicine',
+    bookConsultation: 'Book a consultation',
+    treatmentsHeading: 'Our treatments',
+    teamHeading: 'Meet our team',
+    teamPhotoAlt: 'The Skin Collective team',
+    team: [
+      {
+        name: 'Name Surname',
+        role: 'Doctor',
+        bio: 'A short introduction: background, experience and what they enjoy about the work.',
+      },
+      {
+        name: 'Name Surname',
+        role: 'Nurse',
+        bio: 'A short introduction: background, experience and what they enjoy about the work.',
+      },
+      {
+        name: 'Name Surname',
+        role: 'Skin therapist',
+        bio: 'A short introduction: background, experience and what they enjoy about the work.',
+      },
+    ],
   },
 
   treatmentsPage: {
@@ -48,7 +69,7 @@ export const en: SiteContent = {
 
   about: {
     title: 'About us',
-    lead: 'Dr. M Klinikken is a small aesthetic clinic in Oslo, focused on natural results and honest advice.',
+    lead: 'Skin Collective is a small aesthetic clinic in Oslo, focused on natural results and honest advice.',
     body: [
       'We started the clinic to offer the kind of treatment we would want ourselves: unhurried, carefully assessed and never more than you need. Every treatment is carried out by authorised health personnel, and we always tell you honestly if we think a treatment is not right for you.',
     ],
@@ -121,23 +142,12 @@ export const en: SiteContent = {
   },
 
   categories: {
-    consultation: {
-      name: 'Consultation',
-      intro: 'Required before your first medical wrinkle treatment.',
-    },
-    'lip-fillers': { name: 'Lip fillers', intro: 'Volume, shape and hydration for the lips.' },
-    'facial-fillers': {
-      name: 'Facial fillers',
-      intro: 'Contour and balance for cheeks, chin, jawline and under the eyes.',
-    },
-    'wrinkle-treatments': {
-      name: 'Wrinkle treatments',
-      intro: 'Medical treatment to soften lines and expression wrinkles.',
-    },
-    'skin-treatments': {
-      name: 'Skin treatments',
-      intro: 'Microneedling, peels and skin boosters for texture and glow.',
-    },
+    consultations: { name: 'Consultations' },
+    'injection-treatments': { name: 'Injection treatments' },
+    'laser-treatments': { name: 'Laser treatments' },
+    'skin-treatments': { name: 'Skin treatments' },
+    prp: { name: 'PRP' },
+    'medical-treatments': { name: 'Medical treatments' },
   },
 
   treatments: {
@@ -150,81 +160,73 @@ export const en: SiteContent = {
       name: 'Skin analysis',
       description: 'A detailed look at your skin, with advice on treatments and skincare.',
     },
-    'lips-05': {
-      name: 'Lip filler 0.5 ml',
-      description: 'Subtle volume and definition with a natural result.',
-    },
-    'lips-10': {
-      name: 'Lip filler 1 ml',
-      description: 'Noticeable volume and shape while keeping the result natural.',
-    },
-    'lips-hydration': {
-      name: 'Lip hydration',
-      description: 'Moisture and glow for dry lips, without adding volume.',
-    },
-    'lips-touch-up': {
-      name: 'Lip filler touch-up',
-      description: 'A small top-up to refresh or adjust an earlier treatment.',
-    },
-    'filler-cheeks': {
-      name: 'Cheek filler',
-      description: 'Lifts and adds volume to the cheeks for a more defined contour.',
-    },
-    'filler-chin': {
-      name: 'Chin filler',
-      description: 'Adds definition to the chin and balances the profile.',
-    },
-    'filler-jawline': {
-      name: 'Jawline filler',
-      description: 'Defines and sharpens the jawline.',
-    },
-    'filler-tear-trough': {
-      name: 'Under-eye filler',
-      description: 'Softens hollows and shadows under the eyes for a fresher look.',
-    },
-    'filler-nasolabial': {
-      name: 'Nose-to-mouth lines',
-      description: 'Smooths the lines running from the nose to the corners of the mouth.',
-    },
-    'filler-dissolve': {
-      name: 'Filler dissolving',
-      description: 'Safely dissolves unwanted or uneven filler from an earlier treatment.',
-    },
     'wrinkles-1': {
       name: 'Wrinkle treatment, 1 area',
-      description: 'Forehead, frown lines or crow’s feet. Choose one area.',
-    },
-    'wrinkles-2': {
-      name: 'Wrinkle treatment, 2 areas',
-      description: 'Any two of forehead, frown lines and crow’s feet.',
+      description: 'Softens lines on the forehead, between the brows or around the eyes. Choose one area.',
     },
     'wrinkles-3': {
       name: 'Wrinkle treatment, 3 areas',
-      description: 'Forehead, frown lines and crow’s feet together.',
+      description: 'Forehead, frown lines and crow’s feet treated together for a balanced result.',
     },
-    masseter: {
-      name: 'Jaw tension (masseter)',
-      description: 'Relieves teeth grinding and jaw tension, and can slim the jawline.',
+    'lip-filler': {
+      name: 'Lip filler',
+      description: 'Volume, shape and hydration for the lips, with a natural result.',
     },
-    sweating: {
-      name: 'Excessive sweating',
-      description: 'Reduces sweating in the underarms, hands or feet.',
+    'facial-filler': {
+      name: 'Facial filler',
+      description: 'Contour and balance for the cheeks, chin, jawline or under the eyes.',
     },
-    microneedling: {
-      name: 'Microneedling',
-      description: 'Stimulates collagen to improve texture, fine lines, pores and scarring.',
+    'skin-booster': {
+      name: 'Skin booster',
+      description: 'Deep hydration for firmer, more radiant skin.',
     },
-    'microneedling-peel': {
-      name: 'Microneedling with peel',
-      description: 'Microneedling combined with a chemical peel for deeper renewal.',
+    'laser-pigment': {
+      name: 'Pigmentation',
+      description: 'Laser treatment that fades sun spots and uneven pigmentation.',
+    },
+    'laser-vessels': {
+      name: 'Redness and visible vessels',
+      description: 'Reduces redness, rosacea and small visible blood vessels.',
+    },
+    'laser-resurfacing': {
+      name: 'Laser skin renewal',
+      description: 'Improves texture, fine lines and pores with minimal downtime.',
     },
     'chemical-peel': {
       name: 'Chemical peel',
       description: 'Evens out skin tone and texture. The type of peel is chosen for your skin.',
     },
-    'skin-booster': {
-      name: 'Skin booster',
-      description: 'Deep hydration for firmer, more radiant skin.',
+    microneedling: {
+      name: 'Microneedling',
+      description: 'Stimulates collagen to improve texture, fine lines, pores and scarring.',
+    },
+    'acne-scars': {
+      name: 'Acne scars',
+      description: 'A course of treatment to smooth acne scarring and improve skin texture.',
+    },
+    combination: {
+      name: 'Combination treatments',
+      description: 'Microneedling, peel and skin booster combined for a complete skin renewal.',
+    },
+    'prp-face': {
+      name: 'PRP face',
+      description: 'Uses your own blood plasma to stimulate renewal and give the skin a fresh glow.',
+    },
+    'prp-under-eyes': {
+      name: 'PRP under the eyes',
+      description: 'Brightens dark circles and fine lines under the eyes.',
+    },
+    'prp-hair': {
+      name: 'PRP hair',
+      description: 'Stimulates hair growth and strengthens thinning hair.',
+    },
+    sweating: {
+      name: 'Excessive sweating',
+      description: 'Reduces sweating in the underarms, hands or feet.',
+    },
+    masseter: {
+      name: 'Jaw tension (masseter)',
+      description: 'Relieves teeth grinding and jaw tension, and can slim the jawline.',
     },
   },
 }

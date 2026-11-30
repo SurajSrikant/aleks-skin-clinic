@@ -4,15 +4,16 @@
   /* ---- Palette ------------------------------------------------------- */
   /* The three brand colours from the client brief, plus the few steps
      between them that dividers, hover and secondary text need. */
-  --color-ivory: #f7f3ed; /* main background */
-  --color-nude: #e8d9cb; /* section background */
-  --color-nude-deep: #ddcab8; /* hover on nude, dividers on ivory */
-  --color-brown: #382b27; /* text and buttons */
-  --color-brown-soft: #6b5a52; /* secondary text, ≥ 4.5:1 on ivory and nude */
-  --color-brown-hover: #4d3c36;
+  --color-ivory: #faf4f0; /* main background */
+  --color-nude: #f0e6dc; /* secondary background */
+  --color-blush: #f9f0ea; /* open treatment menu */
+  --color-nude-deep: #e2d2c4; /* dividers */
+  --color-brown: #3d251b; /* text and buttons */
+  --color-brown-soft: #6b5148; /* secondary text, ≥ 5.8:1 on every background */
+  --color-brown-hover: #553629;
 
   /* ---- Type ---------------------------------------------------------- */
-  --font-display: 'Bodoni Moda', serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: Karla, system-ui, sans-serif;
 
   /* Five steps: display, heading, statement, body, small. */
@@ -47,6 +48,8 @@
     font-size: var(--text-body);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    /* Cormorant's default old-style figures make "1 area" read as "I area". */
+    font-variant-numeric: lining-nums;
   }
 
   a {
@@ -66,7 +69,7 @@
 }
 
 /* ---- Buttons ---------------------------------------------------------- */
-/* One shape for the whole site: square corners, flat fill, sentence case,
+/* One shape for the whole site: softly rounded corners, flat fill, sentence case,
    and at least 44px tall so it is an easy target on a phone. */
 
 @utility btn {
@@ -75,6 +78,7 @@
   justify-content: center;
   min-height: 44px;
   padding: 12px 24px;
+  border-radius: 4px;
   font-family: var(--font-body);
   font-size: var(--text-small);
   font-weight: 500;

@@ -12,6 +12,8 @@ interface ImageSlotProps {
   priority?: boolean
   /** Alt text; omit to use the photograph's own description. */
   alt?: string
+  /** Which part of the photograph to keep when cropped, as a CSS object-position. */
+  position?: string
 }
 
 /**
@@ -24,6 +26,7 @@ export function ImageSlot({
   sizes = '(max-width: 640px) 100vw, 33vw',
   priority = false,
   alt,
+  position,
 }: ImageSlotProps) {
   return (
     <div className={`relative overflow-hidden bg-nude ${className}`}>
@@ -35,6 +38,7 @@ export function ImageSlot({
             alt={alt ?? media(image).alt}
             loading={priority ? 'eager' : 'lazy'}
             decoding="async"
+            style={position ? { objectPosition: position } : undefined}
             className="absolute inset-0 h-full w-full object-cover"
           />
         </picture>

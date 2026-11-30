@@ -1,4 +1,4 @@
-# Dr. M Klinikken
+# Skin Collective
 
 Website for an aesthetic clinic in Oslo. Booking happens in Medibook; this
 site lists the treatments and links every Book button there.
@@ -16,7 +16,7 @@ npm run lint
 
 | Path | Screen |
 | --- | --- |
-| `/` | Home: introduction, treatment categories, contact and location |
+| `/` | Home: hero photo, consultation button, treatment menu, team |
 | `/treatments` | Every treatment, in categories that expand in place |
 | `/treatments#<category>` | Same page, with that category open |
 | `/about` | About the clinic and team |
@@ -44,7 +44,9 @@ Norwegian. Visitors' language choice is then remembered in their browser.
 
 - **Treatments**: `src/data/catalogue.ts` holds what does not change with
   language: category, price (whole NOK), whether it is a "from" price,
-  duration, and an optional `bookingUrl`. Names and descriptions live in the
+  duration in minutes (or a `[30, 40]` range), a thumbnail `image` and an
+  optional `bookingUrl`. The same menu (`TreatmentAccordion`) is used on Home
+  and the Treatments page; "Read more" opens the description in the row. Names and descriptions live in the
   content files, keyed by the same id.
 - **Clinic details**: address, phone, hours and the Medibook link are in
   `src/data/clinic.ts`.
@@ -59,19 +61,21 @@ Booking always opens in a new tab.
 
 ## Styling
 
-Tokens are in the `@theme` block of `src/index.css`: ivory `#F7F3ED`
-(background), nude `#E8D9CB` (sections), brown `#382B27` (text and buttons),
-plus `nude-deep` for dividers and `brown-soft` for secondary text. There is no
-motion library and no scroll animation, by the client's request.
+Tokens are in the `@theme` block of `src/index.css`: ivory `#FAF4F0`
+(background), nude `#F0E6DC` (sections), blush `#F9F0EA` (open treatment
+menu), brown `#3D251B` (text and buttons), plus `nude-deep` for dividers and `brown-soft` for secondary text. There is no
+motion library and no scroll animation, by the client's request. Headings
+are Cormorant Garamond, body text Karla.
 
 ## Placeholders still to replace
 
 - Treatment list, prices, durations and descriptions
-- All copy, in both languages (About team, introductions)
+- All copy, in both languages (team introductions, About text and figures)
 - Address, phone, email, org. no., opening hours, Instagram
 - `BOOKING_URL` (currently `https://medibook.no/`)
 - Logo (the bar shows a text wordmark) and favicon
-- Photography: the home photo is sample stock, the team portraits are empty
+- Photography: the hero, About and treatment thumbnails are sample stock; the
+  team group photo is an empty tile
 - Privacy policy link in the footer
 - The contact form does not submit anywhere yet (`handleSubmit` in
   `src/pages/Contact.tsx`)

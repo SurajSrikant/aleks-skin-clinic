@@ -11,7 +11,7 @@ function Logo({ onClick }: { onClick: () => void }) {
     <Link
       to={PATHS.home}
       onClick={onClick}
-      className="font-display text-[clamp(18px,4.8vw,22px)] leading-none whitespace-nowrap"
+      className="font-display text-[clamp(18px,4.8vw,22px)] leading-none font-semibold tracking-[0.06em] whitespace-nowrap uppercase"
     >
       {CLINIC.name}
     </Link>

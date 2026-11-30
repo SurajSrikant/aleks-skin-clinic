@@ -15,12 +15,12 @@
 export const BOOKING_URL = 'https://medibook.no/'
 
 export const CLINIC = {
-  name: 'Dr. M Klinikken',
+  name: 'Skin Collective',
   street: 'Bygdøy allé 12',
   city: '0262 Oslo',
   phone: '+47 22 00 00 00',
   phoneHref: 'tel:+4722000000',
-  email: 'post@drmklinikken.no',
+  email: 'post@skincollective.no',
   instagram: 'https://instagram.com',
   orgNo: '000 000 000',
   /** Opens the address in the visitor's own maps app. */

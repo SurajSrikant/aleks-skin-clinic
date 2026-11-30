@@ -7,9 +7,9 @@ import type { SiteContent } from './types'
  */
 export const nb: SiteContent = {
   meta: {
-    title: 'Dr. M Klinikken — Estetiske behandlinger i Oslo',
+    title: 'Skin Collective — Estetisk medisin i Oslo',
     description:
-      'Filler, medisinsk rynkebehandling og hudbehandlinger i Oslo. Se priser og bestill time på nett.',
+      'Injeksjons-, laser-, hud- og PRP-behandlinger i Oslo. Se priser og bestill konsultasjon på nett.',
   },
 
   nav: {
@@ -25,21 +25,42 @@ export const nb: SiteContent = {
   },
 
   common: {
-    book: 'Bestill',
+    book: 'Bestill time',
     bookTreatment: (name) => `Bestill ${name}`,
-    from: 'Fra',
-    minutes: (minutes) => `${minutes} min`,
-    treatmentCount: (count) => `${count} ${count === 1 ? 'behandling' : 'behandlinger'}`,
+    from: 'fra',
+    duration: 'Varighet',
+    price: 'Pris',
+    minutes: (minutes) =>
+      typeof minutes === 'number' ? `${minutes} min` : `${minutes[0]}–${minutes[1]} min`,
+    readMore: 'Les mer',
+    readLess: 'Vis mindre',
     opensInNewTab: 'åpnes i ny fane',
   },
 
   home: {
-    title: 'Naturlige resultater, med omtanke',
-    intro:
-      'En estetisk klinikk i Oslo som tilbyr filler, medisinsk rynkebehandling og hudbehandlinger. Hver behandling starter med en ærlig vurdering av hva som passer for deg.',
-    seeTreatments: 'Se behandlinger og priser',
-    treatmentsHeading: 'Behandlinger',
-    treatmentsIntro: 'Velg en kategori for å se behandlinger, priser og bestilling.',
+    heroAlt: '',
+    title: 'Estetisk medisin',
+    bookConsultation: 'Bestill konsultasjon',
+    treatmentsHeading: 'Våre behandlinger',
+    teamHeading: 'Møt vårt team',
+    teamPhotoAlt: 'Teamet hos Skin Collective',
+    team: [
+      {
+        name: 'Fornavn Etternavn',
+        role: 'Lege',
+        bio: 'En kort presentasjon: bakgrunn, erfaring og hva hen liker med jobben.',
+      },
+      {
+        name: 'Fornavn Etternavn',
+        role: 'Sykepleier',
+        bio: 'En kort presentasjon: bakgrunn, erfaring og hva hen liker med jobben.',
+      },
+      {
+        name: 'Fornavn Etternavn',
+        role: 'Hudterapeut',
+        bio: 'En kort presentasjon: bakgrunn, erfaring og hva hen liker med jobben.',
+      },
+    ],
   },
 
   treatmentsPage: {
@@ -49,7 +70,7 @@ export const nb: SiteContent = {
 
   about: {
     title: 'Om oss',
-    lead: 'Dr. M Klinikken er en liten estetisk klinikk i Oslo, med fokus på naturlige resultater og ærlige råd.',
+    lead: 'Skin Collective er en liten estetisk klinikk i Oslo, med fokus på naturlige resultater og ærlige råd.',
     body: [
       'Vi startet klinikken for å tilby den behandlingen vi selv ville ønsket: uten hastverk, grundig vurdert og aldri mer enn du trenger. Alle behandlinger utføres av autorisert helsepersonell, og vi sier alltid ærlig ifra dersom vi mener en behandling ikke passer for deg.',
     ],
@@ -122,23 +143,12 @@ export const nb: SiteContent = {
   },
 
   categories: {
-    consultation: {
-      name: 'Konsultasjon',
-      intro: 'Påkrevd før første medisinske rynkebehandling.',
-    },
-    'lip-fillers': { name: 'Leppefiller', intro: 'Volum, form og fukt for leppene.' },
-    'facial-fillers': {
-      name: 'Ansiktsfiller',
-      intro: 'Kontur og balanse for kinn, hake, kjevelinje og under øynene.',
-    },
-    'wrinkle-treatments': {
-      name: 'Rynkebehandling',
-      intro: 'Medisinsk behandling som myker opp linjer og mimikkrynker.',
-    },
-    'skin-treatments': {
-      name: 'Hudbehandlinger',
-      intro: 'Microneedling, peeling og skinbooster for tekstur og glød.',
-    },
+    consultations: { name: 'Konsultasjoner' },
+    'injection-treatments': { name: 'Injeksjonsbehandlinger' },
+    'laser-treatments': { name: 'Laserbehandlinger' },
+    'skin-treatments': { name: 'Hudbehandlinger' },
+    prp: { name: 'PRP' },
+    'medical-treatments': { name: 'Medisinske behandlinger' },
   },
 
   treatments: {
@@ -151,81 +161,73 @@ export const nb: SiteContent = {
       name: 'Hudanalyse',
       description: 'En grundig gjennomgang av huden din, med råd om behandling og hudpleie.',
     },
-    'lips-05': {
-      name: 'Leppefiller 0,5 ml',
-      description: 'Diskret volum og definisjon med et naturlig resultat.',
-    },
-    'lips-10': {
-      name: 'Leppefiller 1 ml',
-      description: 'Merkbart volum og form, samtidig som resultatet forblir naturlig.',
-    },
-    'lips-hydration': {
-      name: 'Fuktbehandling lepper',
-      description: 'Fukt og glød for tørre lepper, uten å tilføre volum.',
-    },
-    'lips-touch-up': {
-      name: 'Leppefiller touch-up',
-      description: 'En liten påfylling for å friske opp eller justere en tidligere behandling.',
-    },
-    'filler-cheeks': {
-      name: 'Filler kinn',
-      description: 'Løfter og gir volum til kinnene for en mer definert kontur.',
-    },
-    'filler-chin': {
-      name: 'Filler hake',
-      description: 'Gir haken mer definisjon og balanserer profilen.',
-    },
-    'filler-jawline': {
-      name: 'Filler kjevelinje',
-      description: 'Definerer og fremhever kjevelinjen.',
-    },
-    'filler-tear-trough': {
-      name: 'Filler under øynene',
-      description: 'Myker opp hulhet og skygger under øynene for et friskere uttrykk.',
-    },
-    'filler-nasolabial': {
-      name: 'Filler nesesmilefurer',
-      description: 'Glatter ut linjene fra nesen ned mot munnvikene.',
-    },
-    'filler-dissolve': {
-      name: 'Fjerning av filler',
-      description: 'Trygg oppløsning av uønsket eller ujevn filler fra en tidligere behandling.',
-    },
     'wrinkles-1': {
       name: 'Rynkebehandling, 1 område',
-      description: 'Panne, sinnarynke eller smilerynker. Velg ett område.',
-    },
-    'wrinkles-2': {
-      name: 'Rynkebehandling, 2 områder',
-      description: 'To valgfrie av panne, sinnarynke og smilerynker.',
+      description: 'Myker opp linjer i pannen, mellom brynene eller rundt øynene. Velg ett område.',
     },
     'wrinkles-3': {
       name: 'Rynkebehandling, 3 områder',
-      description: 'Panne, sinnarynke og smilerynker samlet.',
+      description: 'Panne, sinnarynke og smilerynker behandlet samlet for et balansert resultat.',
     },
-    masseter: {
-      name: 'Tanngnissing (masseter)',
-      description: 'Demper tanngnissing og kjevespenning, og kan gi en slankere kjevelinje.',
+    'lip-filler': {
+      name: 'Leppefiller',
+      description: 'Volum, form og fukt for leppene, med et naturlig resultat.',
     },
-    sweating: {
-      name: 'Svettebehandling',
-      description: 'Reduserer svette i armhuler, hender eller føtter.',
+    'facial-filler': {
+      name: 'Ansiktsfiller',
+      description: 'Kontur og balanse for kinn, hake, kjevelinje eller under øynene.',
     },
-    microneedling: {
-      name: 'Microneedling',
-      description: 'Stimulerer kollagen for bedre tekstur, færre fine linjer, porer og arr.',
+    'skin-booster': {
+      name: 'Skinbooster',
+      description: 'Dyp fuktighet for fastere og mer strålende hud.',
     },
-    'microneedling-peel': {
-      name: 'Microneedling med peeling',
-      description: 'Microneedling kombinert med kjemisk peeling for dypere fornyelse.',
+    'laser-pigment': {
+      name: 'Pigmentflekker',
+      description: 'Laserbehandling som bleker solskader og ujevn pigmentering.',
+    },
+    'laser-vessels': {
+      name: 'Rødhet og synlige blodkar',
+      description: 'Reduserer rødhet, rosacea og små synlige blodkar.',
+    },
+    'laser-resurfacing': {
+      name: 'Laser hudfornyelse',
+      description: 'Forbedrer tekstur, fine linjer og porer med minimal nedetid.',
     },
     'chemical-peel': {
       name: 'Kjemisk peeling',
       description: 'Jevner ut hudtone og tekstur. Typen peeling velges ut fra huden din.',
     },
-    'skin-booster': {
-      name: 'Skinbooster',
-      description: 'Dyp fuktighet for fastere og mer strålende hud.',
+    microneedling: {
+      name: 'Microneedling',
+      description: 'Stimulerer kollagen for bedre tekstur, færre fine linjer, porer og arr.',
+    },
+    'acne-scars': {
+      name: 'Aknearr',
+      description: 'En behandlingskur som glatter ut aknearr og forbedrer hudens tekstur.',
+    },
+    combination: {
+      name: 'Kombinasjonsbehandlinger',
+      description: 'Microneedling, peeling og skinbooster kombinert for en helhetlig hudfornyelse.',
+    },
+    'prp-face': {
+      name: 'PRP ansikt',
+      description: 'Bruker ditt eget blodplasma til å stimulere fornyelse og gi huden en frisk glød.',
+    },
+    'prp-under-eyes': {
+      name: 'PRP under øynene',
+      description: 'Lysner mørke ringer og fine linjer under øynene.',
+    },
+    'prp-hair': {
+      name: 'PRP hår',
+      description: 'Stimulerer hårvekst og styrker tynt hår.',
+    },
+    sweating: {
+      name: 'Svettebehandling',
+      description: 'Reduserer svette i armhuler, hender eller føtter.',
+    },
+    masseter: {
+      name: 'Tanngnissing (masseter)',
+      description: 'Demper tanngnissing og kjevespenning, og kan gi en slankere kjevelinje.',
     },
   },
 }

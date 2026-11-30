@@ -28,18 +28,28 @@ export interface SiteContent {
     book: string
     /** Accessible name for a treatment's Book button. */
     bookTreatment: (name: string) => string
+    /** "from", written before a starting price. */
     from: string
-    minutes: (minutes: number) => string
-    treatmentCount: (count: number) => string
+    /** Label before the duration, e.g. "Varighet". */
+    duration: string
+    /** Label before the price, e.g. "Pris". */
+    price: string
+    minutes: (minutes: number | readonly [number, number]) => string
+    readMore: string
+    readLess: string
     opensInNewTab: string
   }
 
   home: {
+    /** Accessible description of the hero photograph. */
+    heroAlt: string
     title: string
-    intro: string
-    seeTreatments: string
+    bookConsultation: string
     treatmentsHeading: string
-    treatmentsIntro: string
+    teamHeading: string
+    /** Accessible description of the group photograph. */
+    teamPhotoAlt: string
+    team: { name: string; role: string; bio: string }[]
   }
 
   treatmentsPage: {
@@ -97,6 +107,6 @@ export interface SiteContent {
 
   notFound: { title: string; body: string; home: string }
 
-  categories: Record<CategoryId, { name: string; intro: string }>
+  categories: Record<CategoryId, { name: string }>
   treatments: Record<TreatmentId, { name: string; description: string }>
 }

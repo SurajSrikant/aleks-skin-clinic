@@ -30,6 +30,8 @@ export interface SiteContent {
     bookTreatment: (name: string) => string
     /** "from", written before a starting price. */
     from: string
+    /** Shown instead of a price of 0 kr. */
+    free: string
     /** Label before the duration, e.g. "Varighet". */
     duration: string
     /** Label before the price, e.g. "Pris". */
@@ -80,6 +82,8 @@ export interface SiteContent {
     map: { title: string; show: string; note: string }
     bookingHeading: string
     bookingBody: string
+    /** Link under the embedded booking, for when it does not load. */
+    openBooking: string
     form: {
       heading: string
       name: string
@@ -108,5 +112,6 @@ export interface SiteContent {
   notFound: { title: string; body: string; home: string }
 
   categories: Record<CategoryId, { name: string }>
-  treatments: Record<TreatmentId, { name: string; description: string }>
+  /** A treatment with a description gets "Read more" in its row. */
+  treatments: Record<TreatmentId, { name: string; description?: string }>
 }

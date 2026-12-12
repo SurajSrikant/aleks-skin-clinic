@@ -2,7 +2,8 @@ import { BookingButton } from '../components/BookingButton'
 import { ImageSlot } from '../components/ImageSlot'
 import { SectionHeading } from '../components/SectionHeading'
 import { TreatmentAccordion } from '../components/TreatmentAccordion'
-import { CONSULTATION } from '../data/catalogue'
+import { CATEGORY_MEDIBOOK_IDS } from '../data/catalogue'
+import { bookingUrl } from '../data/clinic'
 import { useLanguage } from '../i18n/language'
 
 /**
@@ -26,7 +27,7 @@ export function Home() {
 
       <section className="flex flex-col items-center px-gutter pt-[clamp(28px,4vw,56px)] pb-[clamp(48px,6vw,88px)] text-center">
         <h1 className="font-display text-display font-medium">{t.home.title}</h1>
-        <BookingButton href={CONSULTATION.bookingUrl} className="mt-6 min-w-[min(100%,280px)] px-8">
+        <BookingButton href={bookingUrl({ category: CATEGORY_MEDIBOOK_IDS.consultations })} className="mt-6 min-w-[min(100%,280px)] px-8">
           {t.home.bookConsultation}
         </BookingButton>
       </section>

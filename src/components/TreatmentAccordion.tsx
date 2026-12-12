@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { BookingButton } from './BookingButton'
-import { ImageSlot } from './ImageSlot'
 import { CATEGORY_IDS, treatmentsIn } from '../data/catalogue'
 import type { CategoryId, Treatment } from '../data/catalogue'
+import { bookingUrl } from '../data/clinic'
 import { formatPrice, useLanguage } from '../i18n/language'
 
 /** Heading level for the category names; treatment names sit one below. */
@@ -23,65 +23,63 @@ function PlusMinus({ open }: { open: boolean }) {
 }
 
 /**
- * One bookable row: a thumbnail, the name, duration and price on one line,
- * "Read more" to reveal the description, and Book. On a phone Book shares a
- * line with Read more so long names keep their width; from `sm` it moves right.
+ * One bookable row: the name, duration and price, and Book on the right. A
+ * treatment with a description also gets "Read more", which opens it in the row.
  */
 function TreatmentRow({ treatment, level }: { treatment: Treatment; level: Level }) {
   const { lang, t } = useLanguage()
   const [expanded, setExpanded] = useState(false)
   const text = t.treatments[treatment.id]
-  const price = `${treatment.priceFrom ? `${t.common.from} ` : ''}${formatPrice(lang, treatment.price)}`
+  const price =
+    treatment.price === 0
+      ? t.common.free
+      : `${treatment.priceFrom ? `${t.common.from} ` : ''}${formatPrice(lang, treatment.price)}`
   const descriptionId = `about-${treatment.id}`
   const Name = level === 'h2' ? 'h3' : 'h4'
-
-  // Rendered in two places, one hidden by `display: none` at each width, so
-  // only one Book button is ever on screen or in the accessibility tree.
-  const book = (className: string) => (
-    <BookingButton
-      href={treatment.bookingUrl}
-      ariaLabel={t.common.bookTreatment(text.name)}
-      className={className}
-    >
-      {t.common.book}
-    </BookingButton>
-  )
+  // Some names only make sense under their category ("1 område"), so the
+  // Book button names both.
+  const fullName = `${t.categories[treatment.category].name} – ${text.name}`
 
   return (
     <li
-      data-ui className="grid grid-cols-[72px_minmax(0,1fr)] items-start gap-x-4 border-t border-nude-deep py-4 first:border-t-0 sm:grid-cols-[104px_minmax(0,1fr)_auto] sm:items-center"
+      data-ui className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-t border-nude-deep py-4 first:border-t-0"
     >
-      <ImageSlot image={treatment.image} alt="" sizes="104px" className="aspect-[4/3] rounded-[4px]" />
-
       <div>
         <Name className="font-display text-statement leading-tight font-semibold">{text.name}</Name>
-        <p className="mt-1 text-small text-brown-soft">
-          {t.common.duration}: {t.common.minutes(treatment.minutes)}
-          <span aria-hidden> · </span>
+        {/* A gap rather than a dot between the two, so a wrap leaves nothing dangling. */}
+        <p className="mt-1 flex flex-wrap gap-x-4 text-small text-brown-soft">
+          <span className="whitespace-nowrap">
+            {t.common.duration}: {t.common.minutes(treatment.minutes)}
+          </span>
           <span className="whitespace-nowrap">
             {t.common.price}: {price}
           </span>
         </p>
-        <div className="mt-2 flex items-center justify-between gap-4 sm:mt-1">
-          <button
-            type="button"
-            onClick={() => setExpanded((value) => !value)}
-            aria-expanded={expanded}
-            aria-controls={descriptionId}
-            className="link tap cursor-pointer text-small font-medium [--tap:8px]"
-          >
-            {expanded ? t.common.readLess : t.common.readMore}
-          </button>
-          {/* On a phone Book shares this line with Read more… */}
-          {book('px-4 sm:hidden')}
-        </div>
-        <p id={descriptionId} hidden={!expanded} className="mt-2 max-w-[56ch] text-small">
-          {text.description}
-        </p>
+        {text.description && (
+          <>
+            <button
+              type="button"
+              onClick={() => setExpanded((value) => !value)}
+              aria-expanded={expanded}
+              aria-controls={descriptionId}
+              className="link tap mt-2 cursor-pointer text-small font-medium [--tap:8px] sm:mt-1"
+            >
+              {expanded ? t.common.readLess : t.common.readMore}
+            </button>
+            <p id={descriptionId} hidden={!expanded} className="mt-2 max-w-[56ch] text-small">
+              {text.description}
+            </p>
+          </>
+        )}
       </div>
 
-      {/* …from `sm` it has its own column on the right. */}
-      {book('hidden px-5 sm:inline-flex')}
+      <BookingButton
+        href={bookingUrl({ service: treatment.medibookId })}
+        ariaLabel={t.common.bookTreatment(fullName)}
+        className="px-4 sm:px-5"
+      >
+        {t.common.book}
+      </BookingButton>
     </li>
   )
 }

@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { BookingButton } from './BookingButton'
 import { LanguageSwitch } from './LanguageSwitch'
 import { CLINIC, PATHS } from '../data/clinic'
-import { LANGUAGE_SWITCH, useLanguage } from '../i18n/language'
+import { useLanguage } from '../i18n/language'
 
 /** Text wordmark until the clinic's logo files arrive. */
 function Logo({ onClick }: { onClick: () => void }) {
@@ -82,7 +82,8 @@ export function Nav() {
             ))}
           </ul>
 
-          {LANGUAGE_SWITCH && <LanguageSwitch className="hidden lg:flex" />}
+          {/* On the bar from `sm`; on a phone it sits in the menu. */}
+          <LanguageSwitch className="hidden sm:flex" />
 
           {/* Book stays on the bar at every width; on a phone it shortens to "Book". */}
           <BookingButton className="px-4 sm:px-5" ariaLabel={t.nav.book}>
@@ -125,7 +126,7 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          {LANGUAGE_SWITCH && <LanguageSwitch className="mt-6 -ml-2" />}
+          <LanguageSwitch className="mt-6 w-fit sm:hidden" />
         </div>
       )}
     </header>

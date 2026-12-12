@@ -6,13 +6,24 @@
  * the clinic confirms them.
  */
 
+/** The clinic's key in Medibook, used by the booking link and the embed. */
+export const MEDIBOOK_CLINIC_KEY = '7XHPMC9KAXY6'
+
+/** Medibook's embed script; see `MedibookEmbed`. */
+export const MEDIBOOK_EMBED_SRC = 'https://medibook.no/embed/booking.js'
+
+/** The clinic's public Medibook booking page. */
+export const BOOKING_URL = `https://medibook.no/booking/?clinic_key=${MEDIBOOK_CLINIC_KEY}`
+
 /**
- * The clinic's general Medibook booking page. Treatments with their own
- * `bookingUrl` in `catalogue.ts` link there instead.
- *
- * TODO: replace with the clinic's Medibook link.
+ * The booking page, opened on one treatment or category when its Medibook id
+ * is known (the same `service_id` / `category_id` Medibook's embed uses).
  */
-export const BOOKING_URL = 'https://medibook.no/'
+export function bookingUrl(ids: { service?: number; category?: number } = {}): string {
+  if (ids.service) return `${BOOKING_URL}&service_id=${ids.service}`
+  if (ids.category) return `${BOOKING_URL}&category_id=${ids.category}`
+  return BOOKING_URL
+}
 
 export const CLINIC = {
   name: 'Skin Collective',

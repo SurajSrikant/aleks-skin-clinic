@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { CONTENT, DEFAULT_LANG, LANGUAGE_SWITCH, LanguageContext } from './language'
+import { CONTENT, DEFAULT_LANG, HTML_LANG, LanguageContext } from './language'
 import type { Lang } from './language'
 
 const STORAGE_KEY = 'lang'
@@ -19,11 +19,11 @@ function storedLang(): Lang | null {
  * the document's `lang`, title and description follow it.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => (LANGUAGE_SWITCH && storedLang()) || DEFAULT_LANG)
+  const [lang, setLang] = useState<Lang>(() => storedLang() ?? DEFAULT_LANG)
   const t = CONTENT[lang]
 
   useEffect(() => {
-    document.documentElement.lang = lang
+    document.documentElement.lang = HTML_LANG[lang]
     document.title = t.meta.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
     try {

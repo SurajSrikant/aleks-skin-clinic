@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { BookingButton } from '../components/BookingButton'
 import { MapEmbed } from '../components/MapEmbed'
+import { MedibookEmbed } from '../components/MedibookEmbed'
 import { PageHeader } from '../components/PageHeader'
 import { VisitDetails } from '../components/VisitDetails'
+import { BOOKING_URL } from '../data/clinic'
 import { useLanguage } from '../i18n/language'
 
 const labelClass = 'flex flex-col gap-1 text-small font-medium'
@@ -30,14 +31,22 @@ export function Contact() {
         <MapEmbed className="aspect-[4/3] lg:aspect-auto lg:min-h-[420px]" />
       </section>
 
-      <section className="grid items-start gap-x-12 gap-y-12 bg-nude px-gutter py-section lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h2 className="font-display text-heading">{t.contact.bookingHeading}</h2>
+      <section aria-labelledby="booking-heading" className="grid items-start gap-x-12 gap-y-8 bg-nude px-gutter py-section lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 id="booking-heading" className="font-display text-heading">
+            {t.contact.bookingHeading}
+          </h2>
           <p className="mt-3 max-w-[44ch] text-body">{t.contact.bookingBody}</p>
-          <BookingButton className="mt-8 px-7" />
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-block text-small font-medium">
+            {t.contact.openBooking}
+          </a>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5 lg:col-span-6 lg:col-start-7">
+        <MedibookEmbed className="min-w-0 lg:col-span-8" />
+      </section>
+
+      <section className="px-gutter py-section">
+        <form onSubmit={handleSubmit} className="flex max-w-xl flex-col gap-5">
           <h2 className="font-display text-statement">{t.contact.form.heading}</h2>
           <label className={labelClass}>
             {t.contact.form.name}

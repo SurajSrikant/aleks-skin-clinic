@@ -7,16 +7,11 @@ export type { Lang, SiteContent }
 
 export const CONTENT: Record<Lang, SiteContent> = { nb, en }
 
-/**
- * Translation is parked until the content is final. While it is, the NO / EN
- * switch is hidden and the site shows English only.
- *
- * TODO at launch: set LANGUAGE_SWITCH to true and DEFAULT_LANG to 'nb'.
- */
-export const LANGUAGE_SWITCH = false
-
 /** The language a first-time visitor sees; a visitor's own choice is remembered. */
-export const DEFAULT_LANG: Lang = 'en'
+export const DEFAULT_LANG: Lang = 'nb'
+
+/** The document's `lang`: Norwegian bokmål, or British English. */
+export const HTML_LANG: Record<Lang, string> = { nb: 'nb', en: 'en-GB' }
 
 /** Locale used for number and currency formatting. */
 export const LOCALE: Record<Lang, string> = { nb: 'nb-NO', en: 'en-GB' }

@@ -8,7 +8,7 @@ export const en: SiteContent = {
   meta: {
     title: 'Skin Collective — Aesthetic medicine in Oslo',
     description:
-      'Injection, laser, skin and PRP treatments in Oslo. See prices and book a consultation online.',
+      'Fillers, wrinkle treatment, skin treatments and PRP in Oslo. See prices and book a consultation online.',
   },
 
   nav: {
@@ -27,6 +27,7 @@ export const en: SiteContent = {
     book: 'Book',
     bookTreatment: (name) => `Book ${name}`,
     from: 'from',
+    free: 'Free',
     duration: 'Duration',
     price: 'Price',
     minutes: (minutes) =>
@@ -111,7 +112,8 @@ export const en: SiteContent = {
     },
     bookingHeading: 'Booking',
     bookingBody:
-      'Appointments are booked online. The form below is for general questions and is not suitable for medical information.',
+      'Choose a treatment and time below, then confirm with Medibook. The form further down is for general questions and is not suitable for medical information.',
+    openBooking: 'Open booking in a new tab',
     form: {
       heading: 'Send us a question',
       name: 'Name',
@@ -143,90 +145,82 @@ export const en: SiteContent = {
 
   categories: {
     consultations: { name: 'Consultations' },
-    'injection-treatments': { name: 'Injection treatments' },
-    'laser-treatments': { name: 'Laser treatments' },
-    'skin-treatments': { name: 'Skin treatments' },
+    fillers: { name: 'Filler treatments' },
+    'wrinkle-treatment': { name: 'Wrinkle treatment' },
+    'medical-injections': { name: 'Medical injections' },
+    biostimulators: { name: 'Biostimulating treatments' },
+    mesotherapy: { name: 'Mesotherapy' },
+    microneedling: { name: 'Microneedling' },
+    peels: { name: 'Peels' },
     prp: { name: 'PRP' },
-    'medical-treatments': { name: 'Medical treatments' },
+    'acne-scars': { name: 'Acne scar treatment' },
   },
 
+  // Translated from the clinic's Norwegian treatment menu. A treatment can be
+  // given a `description`; its row then shows "Read more".
   treatments: {
-    consultation: {
-      name: 'Consultation',
-      description:
-        'A conversation about what you want to achieve and an assessment of what suits you. Required before your first medical wrinkle treatment.',
-    },
-    'skin-analysis': {
-      name: 'Skin analysis',
-      description: 'A detailed look at your skin, with advice on treatments and skincare.',
-    },
-    'wrinkles-1': {
-      name: 'Wrinkle treatment, 1 area',
-      description: 'Softens lines on the forehead, between the brows or around the eyes. Choose one area.',
-    },
-    'wrinkles-3': {
-      name: 'Wrinkle treatment, 3 areas',
-      description: 'Forehead, frown lines and crow’s feet treated together for a balanced result.',
-    },
-    'lip-filler': {
-      name: 'Lip filler',
-      description: 'Volume, shape and hydration for the lips, with a natural result.',
-    },
-    'facial-filler': {
-      name: 'Facial filler',
-      description: 'Contour and balance for the cheeks, chin, jawline or under the eyes.',
-    },
-    'skin-booster': {
-      name: 'Skin booster',
-      description: 'Deep hydration for firmer, more radiant skin.',
-    },
-    'laser-pigment': {
-      name: 'Pigmentation',
-      description: 'Laser treatment that fades sun spots and uneven pigmentation.',
-    },
-    'laser-vessels': {
-      name: 'Redness and visible vessels',
-      description: 'Reduces redness, rosacea and small visible blood vessels.',
-    },
-    'laser-resurfacing': {
-      name: 'Laser skin renewal',
-      description: 'Improves texture, fine lines and pores with minimal downtime.',
-    },
-    'chemical-peel': {
-      name: 'Chemical peel',
-      description: 'Evens out skin tone and texture. The type of peel is chosen for your skin.',
-    },
-    microneedling: {
-      name: 'Microneedling',
-      description: 'Stimulates collagen to improve texture, fine lines, pores and scarring.',
-    },
-    'acne-scars': {
-      name: 'Acne scars',
-      description: 'A course of treatment to smooth acne scarring and improve skin texture.',
-    },
-    combination: {
-      name: 'Combination treatments',
-      description: 'Microneedling, peel and skin booster combined for a complete skin renewal.',
-    },
-    'prp-face': {
-      name: 'PRP face',
-      description: 'Uses your own blood plasma to stimulate renewal and give the skin a fresh glow.',
-    },
-    'prp-under-eyes': {
-      name: 'PRP under the eyes',
-      description: 'Brightens dark circles and fine lines under the eyes.',
-    },
-    'prp-hair': {
-      name: 'PRP hair',
-      description: 'Stimulates hair growth and strengthens thinning hair.',
-    },
-    sweating: {
-      name: 'Excessive sweating',
-      description: 'Reduces sweating in the underarms, hands or feet.',
-    },
-    masseter: {
-      name: 'Jaw tension (masseter)',
-      description: 'Relieves teeth grinding and jaw tension, and can slim the jawline.',
-    },
+    'consultation-hair-loss': { name: 'Hair loss consultation' },
+    'consultation-menopause': { name: 'Menopause consultation' },
+    'consultation-primary': { name: 'Initial consultation' },
+    'consultation-skincare': { name: 'Skincare consultation' },
+    'consultation-weight-loss': { name: 'Weight loss consultation' },
+    'check-up-injectables': { name: 'Check-up: wrinkle treatment/fillers' },
+    'follow-up-weight-hair-hormones': { name: 'Follow-up: weight/hair loss/hormones' },
+
+    'facial-filler-1ml': { name: 'Facial filler 1 ml' },
+    'facial-filler-2ml': { name: 'Facial filler 2 ml' },
+    'facial-filler-3ml': { name: 'Facial filler 3 ml' },
+    'lip-filler-05ml': { name: 'Lip filler 0.5 ml' },
+    'lip-filler-07ml': { name: 'Lip filler 0.7 ml' },
+    'lip-filler-1ml': { name: 'Lip filler 1 ml' },
+
+    'wrinkles-1-area': { name: '1 area' },
+    'wrinkles-2-areas': { name: '2 areas' },
+    'wrinkles-3-areas': { name: '3 areas' },
+    'fox-eyes': { name: 'Fox eyes' },
+    'full-face': { name: 'Full face' },
+    'mini-areas': { name: 'Mini areas' },
+    'nefertiti-lift': { name: 'Nefertiti lift' },
+
+    'sweating-underarms': { name: 'Excessive sweating: underarms' },
+    'sweating-feet': { name: 'Excessive sweating: feet' },
+    masseter: { name: 'Masseter/teeth grinding' },
+    migraine: { name: 'Migraine treatment' },
+    'trap-tox': { name: 'Trap tox' },
+    'sweating-hands': { name: 'Excessive sweating: hands' },
+
+    'jalupro-super-hydro': { name: 'Jalupro Super Hydro' },
+    juvelook: { name: 'Juvelook' },
+    'profhilo-structura': { name: 'Profhilo Structura' },
+    radiesse: { name: 'Radiesse' },
+    sculptra: { name: 'Sculptra' },
+
+    'jalupro-classic': { name: 'Jalupro Classic' },
+    'jalupro-hmw': { name: 'Jalupro HMW' },
+    'nctf-135-ha-face': { name: 'NCTF 135 HA face' },
+    'pdrn-face': { name: 'PDRN (Vitaran) face' },
+    'pdrn-eyes': { name: 'PDRN (Vitaran) eyes' },
+    'rrs-ha-eyes': { name: 'RRS HA Eyes' },
+    'suisselle-skinbooster': { name: 'Suisselle skin booster' },
+
+    'microneedling-add-on': { name: 'Add-on: microneedling' },
+    'microneedling-biorepeel-face-neck': { name: 'Microneedling + BioRePeel face and neck' },
+    'microneedling-profhilo': { name: 'Microneedling + Profhilo' },
+    'microneedling-prp-face': { name: 'Microneedling + PRP face' },
+    'microneedling-prp-face-neck': { name: 'Microneedling + PRP face and neck' },
+    'microneedling-skinbooster': { name: 'Microneedling with skin booster' },
+
+    'biorepeel-face': { name: 'BioRePeel face' },
+    'biorepeel-face-neck': { name: 'BioRePeel face + neck' },
+    'retinol-peel-face': { name: 'Retinol peel face' },
+    'retinol-peel-face-neck': { name: 'Retinol peel face + neck' },
+
+    'prp-hair-loss-1': { name: 'PRP for hair loss, 1 session' },
+    'prp-face': { name: 'PRP face' },
+    'prp-eye-area': { name: 'PRP eye area' },
+    'prp-hair-loss-3': { name: 'PRP for hair loss, 3 sessions' },
+
+    'acne-scars-microneedling-biorepeel': { name: 'Microneedling + BioRePeel face' },
+    subcision: { name: 'Subcision' },
   },
 }

@@ -9,7 +9,7 @@ export const nb: SiteContent = {
   meta: {
     title: 'Skin Collective — Estetisk medisin i Oslo',
     description:
-      'Injeksjons-, laser-, hud- og PRP-behandlinger i Oslo. Se priser og bestill konsultasjon på nett.',
+      'Filler, rynkebehandling, hudbehandlinger og PRP i Oslo. Se priser og bestill konsultasjon på nett.',
   },
 
   nav: {
@@ -25,9 +25,10 @@ export const nb: SiteContent = {
   },
 
   common: {
-    book: 'Bestill time',
+    book: 'Bestill',
     bookTreatment: (name) => `Bestill ${name}`,
     from: 'fra',
+    free: 'Gratis',
     duration: 'Varighet',
     price: 'Pris',
     minutes: (minutes) =>
@@ -112,7 +113,8 @@ export const nb: SiteContent = {
     },
     bookingHeading: 'Timebestilling',
     bookingBody:
-      'Timer bestilles på nett. Skjemaet under er for generelle spørsmål og passer ikke for medisinske opplysninger.',
+      'Velg behandling og tidspunkt under, og fullfør bestillingen hos Medibook. Skjemaet nederst er for generelle spørsmål og passer ikke for medisinske opplysninger.',
+    openBooking: 'Åpne timebestillingen i ny fane',
     form: {
       heading: 'Send oss et spørsmål',
       name: 'Navn',
@@ -144,90 +146,83 @@ export const nb: SiteContent = {
 
   categories: {
     consultations: { name: 'Konsultasjoner' },
-    'injection-treatments': { name: 'Injeksjonsbehandlinger' },
-    'laser-treatments': { name: 'Laserbehandlinger' },
-    'skin-treatments': { name: 'Hudbehandlinger' },
+    fillers: { name: 'Fillerbehandling' },
+    'wrinkle-treatment': { name: 'Rynkebehandling' },
+    'medical-injections': { name: 'Medisinske injeksjoner' },
+    biostimulators: { name: 'Biostimulerende behandlinger' },
+    mesotherapy: { name: 'Mesoterapi' },
+    microneedling: { name: 'Microneedling' },
+    peels: { name: 'Peeling' },
     prp: { name: 'PRP' },
-    'medical-treatments': { name: 'Medisinske behandlinger' },
+    'acne-scars': { name: 'Behandling av aknearr' },
   },
 
+  // Navn som i klinikkens behandlingsmeny. Beskrivelser kan legges til per
+  // behandling (`description`); da vises «Les mer» i raden.
   treatments: {
-    consultation: {
-      name: 'Konsultasjon',
-      description:
-        'En samtale om hva du ønsker å oppnå og en vurdering av hva som passer for deg. Påkrevd før første medisinske rynkebehandling.',
-    },
-    'skin-analysis': {
-      name: 'Hudanalyse',
-      description: 'En grundig gjennomgang av huden din, med råd om behandling og hudpleie.',
-    },
-    'wrinkles-1': {
-      name: 'Rynkebehandling, 1 område',
-      description: 'Myker opp linjer i pannen, mellom brynene eller rundt øynene. Velg ett område.',
-    },
-    'wrinkles-3': {
-      name: 'Rynkebehandling, 3 områder',
-      description: 'Panne, sinnarynke og smilerynker behandlet samlet for et balansert resultat.',
-    },
-    'lip-filler': {
-      name: 'Leppefiller',
-      description: 'Volum, form og fukt for leppene, med et naturlig resultat.',
-    },
-    'facial-filler': {
-      name: 'Ansiktsfiller',
-      description: 'Kontur og balanse for kinn, hake, kjevelinje eller under øynene.',
-    },
-    'skin-booster': {
-      name: 'Skinbooster',
-      description: 'Dyp fuktighet for fastere og mer strålende hud.',
-    },
-    'laser-pigment': {
-      name: 'Pigmentflekker',
-      description: 'Laserbehandling som bleker solskader og ujevn pigmentering.',
-    },
-    'laser-vessels': {
-      name: 'Rødhet og synlige blodkar',
-      description: 'Reduserer rødhet, rosacea og små synlige blodkar.',
-    },
-    'laser-resurfacing': {
-      name: 'Laser hudfornyelse',
-      description: 'Forbedrer tekstur, fine linjer og porer med minimal nedetid.',
-    },
-    'chemical-peel': {
-      name: 'Kjemisk peeling',
-      description: 'Jevner ut hudtone og tekstur. Typen peeling velges ut fra huden din.',
-    },
-    microneedling: {
-      name: 'Microneedling',
-      description: 'Stimulerer kollagen for bedre tekstur, færre fine linjer, porer og arr.',
-    },
-    'acne-scars': {
-      name: 'Aknearr',
-      description: 'En behandlingskur som glatter ut aknearr og forbedrer hudens tekstur.',
-    },
-    combination: {
-      name: 'Kombinasjonsbehandlinger',
-      description: 'Microneedling, peeling og skinbooster kombinert for en helhetlig hudfornyelse.',
-    },
-    'prp-face': {
-      name: 'PRP ansikt',
-      description: 'Bruker ditt eget blodplasma til å stimulere fornyelse og gi huden en frisk glød.',
-    },
-    'prp-under-eyes': {
-      name: 'PRP under øynene',
-      description: 'Lysner mørke ringer og fine linjer under øynene.',
-    },
-    'prp-hair': {
-      name: 'PRP hår',
-      description: 'Stimulerer hårvekst og styrker tynt hår.',
-    },
-    sweating: {
-      name: 'Svettebehandling',
-      description: 'Reduserer svette i armhuler, hender eller føtter.',
-    },
-    masseter: {
-      name: 'Tanngnissing (masseter)',
-      description: 'Demper tanngnissing og kjevespenning, og kan gi en slankere kjevelinje.',
-    },
+    'consultation-hair-loss': { name: 'Konsultasjon hårtap' },
+    'consultation-menopause': { name: 'Konsultasjon overgangsalder' },
+    'consultation-primary': { name: 'Konsultasjon primær' },
+    'consultation-skincare': { name: 'Konsultasjon hudpleie' },
+    'consultation-weight-loss': { name: 'Konsultasjon vektnedgang' },
+    // Klinikken skrev «Kontroll botox/fillere»; reseptbelagte legemidler kan ikke nevnes ved navn.
+    'check-up-injectables': { name: 'Kontroll rynkebehandling/fillere' },
+    'follow-up-weight-hair-hormones': { name: 'Oppfølging vekt/hårtap/hormoner' },
+
+    'facial-filler-1ml': { name: 'Filler ansikt 1 ml' },
+    'facial-filler-2ml': { name: 'Filler ansikt 2 ml' },
+    'facial-filler-3ml': { name: 'Filler ansikt 3 ml' },
+    'lip-filler-05ml': { name: 'Leppefiller 0,5 ml' },
+    'lip-filler-07ml': { name: 'Leppefiller 0,7 ml' },
+    'lip-filler-1ml': { name: 'Leppefiller 1 ml' },
+
+    'wrinkles-1-area': { name: '1 område' },
+    'wrinkles-2-areas': { name: '2 områder' },
+    'wrinkles-3-areas': { name: '3 områder' },
+    'fox-eyes': { name: 'Fox eyes' },
+    'full-face': { name: 'Full face' },
+    'mini-areas': { name: 'Miniområder' },
+    'nefertiti-lift': { name: 'Nefertiti-løft' },
+
+    'sweating-underarms': { name: 'Svettebehandling armhuler' },
+    'sweating-feet': { name: 'Svettebehandling føtter' },
+    masseter: { name: 'Masseter/tanngnissing' },
+    migraine: { name: 'Migrenebehandling' },
+    'trap-tox': { name: 'Trap tox' },
+    'sweating-hands': { name: 'Svettebehandling hender' },
+
+    'jalupro-super-hydro': { name: 'Jalupro Super Hydro' },
+    juvelook: { name: 'Juvelook' },
+    'profhilo-structura': { name: 'Profhilo Structura' },
+    radiesse: { name: 'Radiesse' },
+    sculptra: { name: 'Sculptra' },
+
+    'jalupro-classic': { name: 'Jalupro Classic' },
+    'jalupro-hmw': { name: 'Jalupro HMW' },
+    'nctf-135-ha-face': { name: 'NCTF 135 HA ansikt' },
+    'pdrn-face': { name: 'PDRN (Vitaran) ansikt' },
+    'pdrn-eyes': { name: 'PDRN (Vitaran) eyes' },
+    'rrs-ha-eyes': { name: 'RRS HA Eyes' },
+    'suisselle-skinbooster': { name: 'Suisselle skinbooster' },
+
+    'microneedling-add-on': { name: 'Tillegg – microneedling' },
+    'microneedling-biorepeel-face-neck': { name: 'Microneedling + BioRePeel ansikt og hals' },
+    'microneedling-profhilo': { name: 'Microneedling + Profhilo' },
+    'microneedling-prp-face': { name: 'Microneedling + PRP ansikt' },
+    'microneedling-prp-face-neck': { name: 'Microneedling + PRP ansikt og hals' },
+    'microneedling-skinbooster': { name: 'Microneedling med skinbooster' },
+
+    'biorepeel-face': { name: 'BioRePeel ansikt' },
+    'biorepeel-face-neck': { name: 'BioRePeel ansikt + hals' },
+    'retinol-peel-face': { name: 'Retinol peel ansikt' },
+    'retinol-peel-face-neck': { name: 'Retinol peel ansikt + hals' },
+
+    'prp-hair-loss-1': { name: 'PRP mot hårtap, 1 behandling' },
+    'prp-face': { name: 'PRP ansikt' },
+    'prp-eye-area': { name: 'PRP øyeområde' },
+    'prp-hair-loss-3': { name: 'PRP mot hårtap, 3 behandlinger' },
+
+    'acne-scars-microneedling-biorepeel': { name: 'Microneedling + BioRePeel ansikt' },
+    subcision: { name: 'Subcision' },
   },
 }
